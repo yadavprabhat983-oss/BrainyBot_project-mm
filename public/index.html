@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainyBot — AI Explanations with Meme-to-Memory Loop</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Decorative Circuit & Neural Node Backdrop -->
+    <div class="bg-backdrop" aria-hidden="true">
+      <svg class="circuit-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="traceCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1" />
+          </linearGradient>
+          <linearGradient id="traceBlue" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.08" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-width="1.5">
+          <path class="trace trace-a" stroke="url(#traceCyan)" d="M40,120 H220 L270,170 H490 L540,120 H760" />
+          <path class="trace trace-b" stroke="url(#traceBlue)" d="M1160,180 H960 L900,240 H700 L640,300 H420" />
+          <path class="trace trace-a" stroke="url(#traceCyan)" d="M80,660 H280 L340,600 H580 L640,660 H880" />
+          <path class="trace trace-b" stroke="url(#traceBlue)" d="M1140,620 H940 L880,560 H720" />
+        </g>
+        <g>
+          <circle class="bg-node node-cyan" cx="220" cy="120" r="4" />
+          <circle class="bg-node node-purple" cx="490" cy="170" r="4.5" />
+          <circle class="bg-node node-blue" cx="760" cy="120" r="4" />
+          <circle class="bg-node node-cyan" cx="900" cy="240" r="4.5" />
+          <circle class="bg-node node-purple" cx="420" cy="300" r="4" />
+          <circle class="bg-node node-blue" cx="340" cy="600" r="4.5" />
+          <circle class="bg-node node-cyan" cx="640" cy="660" r="4" />
+          <circle class="bg-node node-purple" cx="880" cy="560" r="4" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="app-shell">
+      <header class="hero-header">
+        <div class="brand-lockup">
+          <!-- Original Inline SVG Mascot: Friendly AI Brain -->
+          <div class="mascot-wrap" aria-hidden="true">
+            <svg class="brainy-mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="55%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Antenna -->
+              <line x1="60" y1="14" x2="60" y2="28" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
+              <circle class="antenna-pulse" cx="60" cy="11" r="5" fill="#22d3ee" filter="url(#softGlow)" />
+              <!-- Brain Silhouette -->
+              <path
+                d="M39,34 C25,34 18,45 20,57 C14,64 16,78 26,83 C28,93 39,98 51,95 C55,99 65,99 69,95 C81,98 92,93 94,83 C104,78 106,64 100,57 C102,45 95,34 81,34 C76,27 67,25 60,28 C53,25 44,27 39,34 Z"
+                fill="#111a2e"
+                stroke="url(#brainGrad)"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <!-- Center Circuit Seam -->
+              <path d="M60,29 V95" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.7" />
+              <!-- Neural Fold Lines -->
+              <path d="M31,50 Q42,44 48,54" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+              <path d="M89,50 Q78,44 72,54" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+              <!-- Cyber Visor / Eyes -->
+              <rect x="33" y="57" width="54" height="19" rx="9.5" fill="#091122" stroke="#22d3ee" stroke-width="2" />
+              <circle cx="47" cy="66.5" r="4" fill="#22d3ee" filter="url(#softGlow)" />
+              <circle cx="73" cy="66.5" r="4" fill="#a855f7" filter="url(#softGlow)" />
+              <!-- Friendly Smile -->
+              <path d="M51,83 Q60,89 69,83" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Side Nodes -->
+              <circle cx="15" cy="63" r="3" fill="#22d3ee" />
+              <circle cx="105" cy="63" r="3" fill="#a855f7" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="title-row">
+              <h1>BrainyBot</h1>
+              <span class="badge-pill">AI / ML Tutor</span>
+            </div>
+            <p class="subtitle">
+              Ask about <strong>any</strong> topic, word, or question. Get a clear breakdown, a funny meme analogy, and a Meme-to-Memory Loop.
+            </p>
+          </div>
+        </div>
+
+        <div id="ai-status-pill" class="status-pill status-checking" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="ai-status-text">Checking AI connection...</span>
+        </div>
+      </header>
+
+      <!-- Setup Notice Banner (Shown only when server reports missing GEMINI_API_KEY) -->
+      <section id="setup-banner" class="setup-banner" hidden aria-live="polite">
+        <div class="setup-banner-icon" aria-hidden="true">⚙️</div>
+        <div class="setup-banner-body">
+          <h2>AI Connection Setup Required</h2>
+          <p id="setup-banner-message">
+            BrainyBot uses a live AI model on the server and cannot explain topics until your API key is configured.
+          </p>
+          <ol class="setup-steps">
+            <li>Copy <code>.env.example</code> to <code>.env</code> in the project folder.</li>
+            <li>Set <code>GEMINI_API_KEY=your_real_key</code> inside <code>.env</code> (never put it in frontend JS).</li>
+            <li>Restart the server with <code>npm start</code> and refresh this page.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Prompt Input Card -->
+      <main>
+        <section class="composer-card" aria-labelledby="composer-heading">
+          <h2 id="composer-heading" class="sr-only">Ask BrainyBot anything</h2>
+          <form id="prompt-form" novalidate>
+            <label for="topic-input" class="input-label">
+              What do you want to understand today?
+            </label>
+            <div class="input-row">
+              <input
+                id="topic-input"
+                name="prompt"
+                type="text"
+                maxlength="500"
+                autocomplete="off"
+                placeholder='e.g. "DBA: What is normalization?" or "Explain backpropagation"'
+                aria-describedby="input-help char-count"
+                required
+              />
+              <button id="explain-btn" type="submit" class="btn btn-primary">
+                <span class="btn-label">Explain It</span>
+                <span class="btn-spark" aria-hidden="true">⚡</span>
+              </button>
+            </div>
+            <div class="input-meta">
+              <span id="input-help" class="help-text">
+                Type any subject, term, or messy question—typos are caught cleanly.
+              </span>
+              <span id="char-count" class="char-count">0 / 500</span>
+            </div>
+            <p id="validation-error" class="inline-error" role="alert" hidden></p>
+          </form>
+
+          <div class="starter-row">
+            <span class="starter-label">Quick starters:</span>
+            <div class="starter-chips">
+              <button type="button" class="chip" data-prompt="DBA: What is normalization?">
+                DBA: What is normalization?
+              </button>
+              <button type="button" class="chip" data-prompt="How does gradient descent work?">
+                How does gradient descent work?
+              </button>
+              <button type="button" class="chip" data-prompt="What is overfitting in machine learning?">
+                Overfitting in ML
+              </button>
+              <button type="button" class="chip" data-prompt="Explain HTTP vs HTTPS">
+                HTTP vs HTTPS
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="state-card loading-card" hidden aria-live="polite">
+          <div class="neural-loader" aria-hidden="true">
+            <span class="pulse-ring"></span>
+            <span class="pulse-core">🧠</span>
+          </div>
+          <p id="loading-message" class="loading-title">Wiring up neural nodes &amp; cooking a fresh meme...</p>
+          <p class="loading-sub">Checking accuracy, plain-English steps, and recall questions.</p>
+        </section>
+
+        <!-- Error State -->
+        <section id="error-state" class="state-card error-card" hidden role="alert">
+          <div class="error-icon" aria-hidden="true">⚠️</div>
+          <div class="error-content">
+            <h3>BrainyBot hit a snag</h3>
+            <p id="error-message"></p>
+          </div>
+          <button id="retry-btn" type="button" class="btn btn-secondary">Retry</button>
+        </section>
+
+        <!-- Clarifying Question State -->
+        <section id="clarification-card" class="state-card clarification-card" hidden aria-live="polite">
+          <div class="clarify-header">
+            <span class="badge-pill badge-purple">Need Quick Clarification</span>
+            <h3>Help me lock onto the right topic</h3>
+          </div>
+          <p id="clarification-question" class="clarify-text"></p>
+          <div id="clarification-suggestions" class="suggestion-list"></div>
+        </section>
+
+        <!-- Explanation Results Workspace -->
+        <section id="results-section" class="results-section" hidden aria-live="polite">
+          <!-- 1. Understood Topic & Spelling Confirmation Bar -->
+          <div id="topic-bar" class="topic-bar">
+            <div class="topic-main">
+              <span class="section-eyebrow">Topic BrainyBot Understood</span>
+              <h2 id="understood-topic" class="understood-topic"></h2>
+
+              <div id="spelling-banner" class="spelling-banner" hidden>
+                <span id="spelling-banner-text"></span>
+                <div class="spelling-actions">
+                  <button id="confirm-topic-btn" type="button" class="btn-mini btn-mini-cyan">
+                    Confirm
+                  </button>
+                  <button id="edit-topic-btn" type="button" class="btn-mini btn-mini-ghost">
+                    Edit Topic
+                  </button>
+                </div>
+              </div>
+
+              <div id="topic-standard-actions" class="topic-standard-actions" hidden>
+                <button id="refine-topic-btn" type="button" class="btn-mini btn-mini-ghost">
+                  Edit Topic
+                </button>
+              </div>
+
+              <form id="topic-edit-form" class="topic-edit-form" hidden>
+                <label for="topic-edit-input" class="sr-only">Edit understood topic</label>
+                <input id="topic-edit-input" type="text" maxlength="500" required />
+                <button type="submit" class="btn-mini btn-mini-cyan">Re-explain</button>
+                <button id="cancel-edit-btn" type="button" class="btn-mini btn-mini-ghost">Cancel</button>
+              </form>
+            </div>
+
+            <!-- Adaptive Explanation Controls -->
+            <div id="mode-controls" class="mode-controls" aria-label="Adjust explanation style">
+              <span id="active-mode-badge" class="mode-badge">Standard Mode</span>
+              <div class="mode-buttons">
+                <button id="btn-simpler" type="button" class="btn btn-control" data-mode="simpler">
+                  Make Simpler
+                </button>
+                <button id="btn-detailed" type="button" class="btn btn-control" data-mode="detailed">
+                  More Detailed
+                </button>
+                <button id="btn-regen-meme" type="button" class="btn btn-control btn-control-accent" data-mode="regenerate_meme">
+                  New Meme Analogy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Uncertainty Callout -->
+          <div id="uncertainty-card" class="uncertainty-card" hidden>
+            <strong>Note on nuance / uncertainty:</strong>
+            <span id="uncertainty-text"></span>
+          </div>
+
+          <!-- Explanation Cards Grid -->
+          <div class="cards-grid">
+            <!-- 2. Simple Definition -->
+            <article class="card card-cyan">
+              <div class="card-header">
+                <span class="card-tag">01 · Simple Definition</span>
+                <h3>What It Is</h3>
+              </div>
+              <p id="definition-text" class="card-body-text"></p>
+            </article>
+
+            <!-- 3. Why It Matters -->
+            <article class="card card-blue">
+              <div class="card-header">
+                <span class="card-tag">02 · Why It Matters</span>
+                <h3>Why You Should Care</h3>
+              </div>
+              <p id="why-matters-text" class="card-body-text"></p>
+            </article>
+
+            <!-- 4. Step-by-Step Explanation -->
+            <article class="card card-purple card-wide">
+              <div class="card-header">
+                <span class="card-tag">03 · Step-by-Step Breakdown</span>
+                <h3>How It Actually Works</h3>
+              </div>
+              <ol id="step-by-step-list" class="step-list"></ol>
+            </article>
+
+            <!-- 5. Clear Example -->
+            <article class="card card-blue">
+              <div class="card-header">
+                <span class="card-tag">04 · Clear Example</span>
+                <h3>See It In Action</h3>
+              </div>
+              <p id="example-scenario" class="example-scenario"></p>
+              <p id="example-walkthrough" class="card-body-text"></p>
+            </article>
+
+            <!-- 6. Funny Meme-Style Analogy -->
+            <article class="card card-meme">
+              <div class="card-header">
+                <span class="card-tag">05 · Meme Analogy</span>
+                <h3 id="meme-format">Meme Brain</h3>
+              </div>
+              <div class="meme-frame">
+                <div class="meme-caption meme-top" id="meme-top"></div>
+                <div class="meme-divider" aria-hidden="true">
+                  <svg viewBox="0 0 240 42" class="meme-circuit-svg">
+                    <path d="M10,21 H85 L97,10 H143 L155,21 H230" fill="none" stroke="#22d3ee" stroke-width="2" />
+                    <circle cx="120" cy="21" r="14" fill="#0d152a" stroke="#a855f7" stroke-width="2" />
+                    <text x="120" y="25" text-anchor="middle" fill="#e2e8f0" font-size="13">🤖</text>
+                  </svg>
+                </div>
+                <div class="meme-caption meme-bottom" id="meme-bottom"></div>
+              </div>
+              <p class="meme-bridge">
+                <span class="bridge-label">Why the meme teaches it:</span>
+                <span id="meme-why-fits"></span>
+              </p>
+            </article>
+
+            <!-- 7. Serious Recap & Key Takeaway -->
+            <article class="card card-cyan card-wide">
+              <div class="card-header">
+                <span class="card-tag">06 · Serious Recap &amp; Key Takeaway</span>
+                <h3>The Bottom Line</h3>
+              </div>
+              <p id="recap-text" class="card-body-text recap-highlight"></p>
+            </article>
+          </div>
+
+          <!-- Meme-to-Memory Loop -->
+          <section id="memory-loop-section" class="memory-loop-card" aria-labelledby="memory-loop-heading">
+            <div class="memory-loop-top">
+              <div>
+                <span class="badge-pill badge-cyan">Meme-to-Memory Loop</span>
+                <h3 id="memory-loop-heading">Lock It Into Long-Term Memory</h3>
+              </div>
+              <span id="recall-score" class="recall-score">0 / 2 recalled</span>
+            </div>
+
+            <div class="remember-box">
+              <span class="remember-label">Remember it like this</span>
+              <p id="remember-line" class="remember-line"></p>
+            </div>
+
+            <div class="quiz-header">
+              <h4>Quick Recall Quiz</h4>
+              <p class="quiz-instruction">Try answering in your head first—answers stay hidden until you click.</p>
+            </div>
+            <div id="quiz-container" class="quiz-grid"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>BrainyBot · Built with plain HTML, CSS, JavaScript &amp; Express · Live AI explanations via Gemini API</p>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "brainybot",
+  "version": "1.0.0",
+  "description": "BrainyBot — An AI/ML educational web app that explains any topic in a funny meme style with a Meme-to-Memory Loop.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

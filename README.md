@@ -76,7 +76,3 @@ BRAINYBOT/
 └── README.md           # Setup and usage guide
 ```
 
-## Troubleshooting
-
-- **"AI connection not configured" banner in the app:** Make sure `.env` exists in the project root (next to `server.js`), contains `GEMINI_API_KEY=...` with a real key (not the placeholder), and restart `npm start`.
-- **Port 3000 already in use:** Change `PORT=3000` in `.env` to another port such as `PORT=3001` and restart the server.
